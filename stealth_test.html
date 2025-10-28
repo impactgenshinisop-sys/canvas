@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stealth Mode Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .test-pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .test-fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .test-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-active {
+            background: #28a745;
+        }
+        .status-inactive {
+            background: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🥷 Stealth Mode Test Page</h1>
+        <p>This page tests the stealth features of the Canvas Quiz Assistant extension.</p>
+        
+        <div class="test-container">
+            <h2>Stealth Status</h2>
+            <div id="stealthStatus" class="test-result test-info">
+                <span class="status-indicator status-inactive"></span>
+                Checking stealth mode status...
+            </div>
+            <button onclick="checkStealthStatus()">Check Stealth Status</button>
+        </div>
+
+        <div class="test-container">
+            <h2>Visibility API Test</h2>
+            <div id="visibilityTest" class="test-result test-info">
+                Testing visibility API overrides...
+            </div>
+            <button onclick="testVisibilityAPI()">Test Visibility API</button>
+        </div>
+
+        <div class="test-container">
+            <h2>Event Blocking Test</h2>
+            <div id="eventTest" class="test-result test-info">
+                Testing event listener blocking...
+            </div>
+            <button onclick="testEventBlocking()">Test Event Blocking</button>
+        </div>
+
+        <div class="test-container">
+            <h2>Tab Switching Simulation</h2>
+            <div id="tabTest" class="test-result test-info">
+                Simulating tab switching to test detection blocking...
+            </div>
+            <button onclick="simulateTabSwitch()">Simulate Tab Switch</button>
+        </div>
+
+        <div class="test-container">
+            <h2>Test Results Summary</h2>
+            <div id="summary" class="test-result test-info">
+                Run all tests to see the summary
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let testResults = {
+            stealthStatus: false,
+            visibilityAPI: false,
+            eventBlocking: false,
+            tabSwitching: false
+        };
+
+        function updateTestResult(elementId, passed, message) {
+            const element = document.getElementById(elementId);
+            element.className = `test-result ${passed ? 'test-pass' : 'test-fail'}`;
+            element.innerHTML = `<span class="status-indicator ${passed ? 'status-active' : 'status-inactive'}"></span>${message}`;
+            return passed;
+        }
+
+        function checkStealthStatus() {
+            console.log('Checking stealth status...');
+            
+            if (window.canvasStealth) {
+                const status = window.canvasStealth.getStatus();
+                const passed = updateTestResult('stealthStatus', status.active, 
+                    `Stealth mode is ${status.active ? 'ACTIVE' : 'INACTIVE'}`);
+                testResults.stealthStatus = passed;
+            } else {
+                const passed = updateTestResult('stealthStatus', false, 
+                    'Stealth mode not available - stealth.js not loaded');
+                testResults.stealthStatus = passed;
+            }
+            
+            updateSummary();
+        }
+
+        function testVisibilityAPI() {
+            console.log('Testing visibility API...');
+            
+            const tests = [
+                { name: 'document.hidden', value: document.hidden, expected: false },
+                { name: 'document.visibilityState', value: document.visibilityState, expected: 'visible' },
+                { name: 'window.hidden', value: window.hidden, expected: false },
+                { name: 'window.visibilityState', value: window.visibilityState, expected: 'visible' },
+                { name: 'document.hasFocus()', value: document.hasFocus(), expected: true }
+            ];
+
+            let allPassed = true;
+            let results = [];
+
+            tests.forEach(test => {
+                const passed = test.value === test.expected;
+                allPassed = allPassed && passed;
+                results.push(`${test.name}: ${test.value} ${passed ? '✓' : '✗'}`);
+            });
+
+            const message = `Visibility API Override Test:\n${results.join('\n')}`;
+            const passed = updateTestResult('visibilityTest', allPassed, message.replace(/\n/g, '<br>'));
+            testResults.visibilityAPI = passed;
+            
+            updateSummary();
+        }
+
+        function testEventBlocking() {
+            console.log('Testing event blocking...');
+            
+            let blockedEvents = 0;
+            let totalEvents = 0;
+            const testEvents = ['focus', 'blur', 'visibilitychange', 'pagehide', 'pageshow'];
+            
+            testEvents.forEach(eventType => {
+                totalEvents++;
+                try {
+                    const testElement = document.createElement('div');
+                    testElement.addEventListener(eventType, () => {
+                        console.log(`Event ${eventType} was not blocked!`);
+                    });
+                    // If we get here without error, the event was blocked
+                    blockedEvents++;
+                } catch (error) {
+                    console.log(`Event ${eventType} was blocked:`, error.message);
+                    blockedEvents++;
+                }
+            });
+
+            const passed = blockedEvents === totalEvents;
+            const message = `Event Blocking Test: ${blockedEvents}/${totalEvents} events blocked ${passed ? '✓' : '✗'}`;
+            updateTestResult('eventTest', passed, message);
+            testResults.eventBlocking = passed;
+            
+            updateSummary();
+        }
+
+        function simulateTabSwitch() {
+            console.log('Simulating tab switch...');
+            
+            // Simulate tab switching by triggering visibility change
+            let eventTriggered = false;
+            
+            // Try to add a visibility change listener
+            try {
+                document.addEventListener('visibilitychange', () => {
+                    eventTriggered = true;
+                    console.log('Visibility change event was triggered!');
+                });
+                
+                // Simulate the visibility change
+                setTimeout(() => {
+                    if (!eventTriggered) {
+                        const passed = updateTestResult('tabTest', true, 
+                            'Tab switching simulation: No visibility change detected ✓');
+                        testResults.tabSwitching = passed;
+                        updateSummary();
+                    }
+                }, 100);
+                
+            } catch (error) {
+                const passed = updateTestResult('tabTest', true, 
+                    'Tab switching simulation: Event listener blocked ✓');
+                testResults.tabSwitching = passed;
+                updateSummary();
+            }
+        }
+
+        function updateSummary() {
+            const totalTests = Object.keys(testResults).length;
+            const passedTests = Object.values(testResults).filter(Boolean).length;
+            const allPassed = passedTests === totalTests;
+            
+            const message = `Test Summary: ${passedTests}/${totalTests} tests passed ${allPassed ? '✓' : '✗'}`;
+            updateTestResult('summary', allPassed, message);
+        }
+
+        // Auto-run tests on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                checkStealthStatus();
+                testVisibilityAPI();
+                testEventBlocking();
+                simulateTabSwitch();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

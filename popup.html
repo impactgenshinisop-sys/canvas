@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  width: 380px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 0;
+  margin: 0;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.container {
+  background: #1a1a1a;
+  border-radius: 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.header {
+  background: #0f0f0f;
+  color: white;
+  padding: 16px 20px;
+  text-align: center;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+}
+
+.header p {
+  font-size: 12px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.content {
+  padding: 16px;
+  background: #1a1a1a;
+}
+
+/* Tab Navigation */
+.tab-nav {
+  display: flex;
+  background: #0f0f0f;
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border: 1px solid #2a2a2a;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tab-button.active {
+  background: #2a2a2a;
+  color: white;
+}
+
+.tab-button:hover:not(.active) {
+  background: #222;
+  color: #fff;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.btn-primary {
+  background: #2a2a2a;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #333;
+  border-color: #3a3a3a;
+}
+
+.btn-success {
+  background: #1a4a2e;
+  color: #0f0;
+}
+
+.btn-success:hover {
+  background: #2a5a3e;
+}
+
+.btn-warning {
+  background: #ffc107;
+  color: #212529;
+}
+
+.btn-warning:hover {
+  background: #e0a800;
+  transform: translateY(-1px);
+}
+
+.btn-info {
+  background: #17a2b8;
+  color: white;
+}
+
+.btn-info:hover {
+  background: #138496;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #c82333;
+  transform: translateY(-1px);
+}
+
+.settings-link {
+  display: block;
+  text-align: center;
+  color: #666;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.settings-link:hover {
+  background: #222;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.answer-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #0f0f0f;
+  color: #fff;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  font-family: 'Courier New', monospace;
+}
+
+.answer-input:focus {
+  outline: none;
+  border-color: #4a4a4a;
+  background: #1a1a1a;
+}
+
+.switch-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: #0f0f0f;
+  border-radius: 6px;
+  border: 1px solid #2a2a2a;
+  margin-bottom: 16px;
+}
+
+.switch-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #999;
+}
+
+/* Speed Control Grid */
+.speed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.speed-btn {
+  padding: 8px 12px;
+  border: 1px solid #2a2a2a;
+  background: #1a1a1a;
+  color: #999;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.speed-btn:hover {
+  background: #222;
+  border-color: #3a3a3a;
+  color: #fff;
+}
+
+.speed-btn.active {
+  background: #2a2a2a;
+  color: white;
+  border-color: #4a4a4a;
+}
+
+.speed-btn.fast {
+  background: #ffc107;
+  color: #212529;
+  border-color: #ffc107;
+}
+
+.speed-btn.fast:hover {
+  background: #e0a800;
+}
+
+.speed-btn.ultra {
+  background: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+.speed-btn.ultra:hover {
+  background: #c82333;
+}
+
+#errorBox {
+  padding: 10px;
+  background: #3a1a1a;
+  border: 1px solid #5a2a2a;
+  border-radius: 6px;
+  color: #ff6666;
+  font-size: 12px;
+  margin-bottom: 16px;
+  display: none;
+}
+
+#resultBox {
+  padding: 10px;
+  background: #0f0f0f;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  margin-top: 16px;
+  display: none;
+  max-height: 200px;
+  overflow-y: auto;
+  color: #999;
+}
+
+.result-box {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.error-message {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  color: #721c24;
+  padding: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.content-area {
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  padding: 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.footer {
+  text-align: center;
+  padding: 12px;
+  border-top: 1px solid #2a2a2a;
+  background: #0f0f0f;
+  font-size: 11px;
+  color: #666;
+}
+
+.version {
+  font-weight: 600;
+  color: #888;
+}
+
+.feature-info {
+  background: #0f0f0f;
+  border-left: 2px solid #4a4a4a;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 16px;
+  font-size: 11px;
+  color: #888;
+}
+
+.feature-info strong {
+  color: #aaa;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.icon-quiz { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>'); }
+.icon-ai { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'); }
+.icon-settings { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>'); }
+.icon-refresh { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>'); }
+.icon-target { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'); }
+.icon-robot { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'); }
+.icon-pencil { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>'); }
+.icon-lightbulb { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg>'); }
+.icon-video { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>'); }
+.icon-speed { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'); }
+.icon-caption { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>'); }
+.icon-forward { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>'); }
+.icon-stealth { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11H16V16H8V11H9.2V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.4,8.7 10.4,10V11H13.6V10C13.6,8.7 12.8,8.2 12,8.2Z"/></svg>'); }
+.icon-camera { background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.38-.3-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.24-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1c0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.38.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.24.1.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/></svg>'); }
+.shortcut-hint {
+  font-size: 10px;
+  opacity: 0.8;
+  margin-top: 2px;
+  font-weight: normal;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Learning Assistant Pro</h1>
+    <p>AI-powered tools for Canvas & Edgenuity</p>
+  </div>
+  
+  <div class="content">
+    <!-- Tab Navigation -->
+    <div class="tab-nav">
+      <button class="tab-button active" data-tab="canvas">
+        <span class="icon icon-quiz"></span>
+        Canvas
+      </button>
+      <button class="tab-button" data-tab="edgenuity">
+        <span class="icon icon-video"></span>
+        Edgenuity
+      </button>
+    </div>
+
+    <!-- Canvas Tab -->
+    <div id="canvas-tab" class="tab-content active">
+      <!-- Quiz Features Section -->
+      <div class="section" style="display: none;">
+        <div class="section-title">Quiz Features</div>
+        <div class="button-grid">
+          <button id="extractQuizData" class="btn btn-success">
+            <span class="icon icon-quiz"></span>
+            Extract Questions & Answers
+          </button>
+          <button id="loadPreviousAnswers" class="btn btn-info">
+            <span class="icon icon-refresh"></span>
+            Load Previous Answers
+          </button>
+          <button id="answerWrongQuestionsOnly" class="btn btn-warning">
+            <span class="icon icon-target"></span>
+            Answer Wrong Questions Only
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Configuration Section -->
+      <div class="section">
+        <div class="section-title">AI Configuration</div>
+        <a href="#" id="openSettings" class="settings-link">
+          <span class="icon icon-settings"></span>
+          Open Advanced Settings
+        </a>
+        
+        <div class="form-group">
+          <label class="label">Answer Format</label>
+          <textarea id="answerInput" class="answer-input" placeholder="Enter answers in format:&#10;1. A&#10;2. C&#10;3. B, D"></textarea>
+        </div>
+        
+        <div class="button-grid">
+          <button id="answerAndHighlight" class="btn btn-success">
+            <span class="icon icon-robot"></span>
+            Answer+Highlight
+            <div class="shortcut-hint">Ctrl+Shift+A</div>
+          </button>
+          <button id="ocrQuestion" class="btn btn-info" style="display: none;">
+            <span class="icon icon-camera"></span>
+            OCR Question
+          </button>
+          <button id="askAI" class="btn btn-primary">
+            <span class="icon icon-robot"></span>
+            Ask AI
+          </button>
+          <button id="markAnswers" class="btn btn-secondary" style="display: none;">
+            <span class="icon icon-pencil"></span>
+            Highlight Answers
+          </button>
+          <button id="selectAnswers" class="btn btn-primary">
+            <span class="icon icon-robot"></span>
+            Auto Select
+          </button>
+          <button id="answerWrongQuestions" class="btn btn-secondary" style="display: none;">
+            <span class="icon icon-target"></span>
+            Answer Wrong Questions
+          </button>
+          <button id="solveEquations" class="btn btn-info">
+            Solve Equations & Fill-in
+          </button>
+          <button id="shadowAnswer" class="btn btn-info" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            Shadow Answer
+          </button>
+          <button id="shadow" class="btn btn-info" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);">
+            Shadow
+          </button>
+        </div>
+      </div>
+
+      <!-- Assignment Features Section -->
+      <div class="section" style="display: none;">
+        <div class="section-title">Assignment Features</div>
+        <div class="button-grid">
+          <button id="analyzeAssignment" class="btn btn-primary">
+            <span class="icon icon-lightbulb"></span>
+            Analyze Assignment
+          </button>
+          <button id="writeResponse" class="btn btn-primary">
+            <span class="icon icon-pencil"></span>
+            Write Response
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">
+          <span class="icon icon-stealth"></span>
+          Stealth Mode
+        </div>
+        <div class="feature-info">
+          <strong>Stealth Mode:</strong> Permanently active! Disables all tab switching detection, visibility tracking, and monitoring systems. You are completely invisible to Canvas's surveillance!
+        </div>
+      </div>
+
+      <!-- Floating AI Section -->
+      <div class="section">
+        <div class="section-title">Floating AI Assistant</div>
+        <div class="switch-container">
+          <span class="switch-label">Enable Floating AI Button</span>
+          <input type="checkbox" id="enableFloatingAI" checked>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div id="errorBox"></div>
+      <div id="resultBox"></div>
+      
+      <!-- Extract Results -->
+      <div id="extractResult" class="result-box" style="display: none;">
+        <div id="extractError" class="error-message" style="display: none;"></div>
+        <div id="extractContent" class="content-area"></div>
+        <div class="button-grid" style="margin-top: 10px;">
+          <button id="copyToClipboardBtn" class="btn btn-secondary" style="display: none;">
+            <span class="icon icon-pencil"></span>
+            Copy to Clipboard
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edgenuity Tab -->
+    <div id="edgenuity-tab" class="tab-content">
+      <!-- Video Speed Control Section -->
+      <div class="section">
+        <div class="section-title">Video Speed Control</div>
+        <div class="feature-info">
+          <strong>Bypass Edgenuity restrictions:</strong> Control video playback speed and skip forward/backward!
+        </div>
+        
+        <div class="speed-grid">
+          <button class="speed-btn" data-speed="0.5">0.5x</button>
+          <button class="speed-btn active" data-speed="1">1x</button>
+          <button class="speed-btn" data-speed="1.25">1.25x</button>
+          <button class="speed-btn" data-speed="1.5">1.5x</button>
+          <button class="speed-btn" data-speed="2">2x</button>
+          <button class="speed-btn fast" data-speed="3">3x</button>
+          <button class="speed-btn fast" data-speed="5">5x</button>
+          <button class="speed-btn ultra" data-speed="10">10x</button>
+          <button class="speed-btn ultra" data-speed="16">16x</button>
+        </div>
+
+        <div class="button-grid">
+          <button id="toggleSpeedControl" class="btn btn-success">
+            <span class="icon icon-speed"></span>
+            Toggle Speed Control
+          </button>
+        </div>
+      </div>
+
+      <!-- Caption Extraction Section -->
+      <div class="section">
+        <div class="section-title">Caption Extraction</div>
+        <div class="feature-info">
+          <strong>Extract full video captions:</strong> Get complete transcript of Edgenuity videos for study purposes.
+        </div>
+        
+        <div class="button-grid">
+          <button id="extractCaptions" class="btn btn-primary">
+            <span class="icon icon-caption"></span>
+            Extract Video Captions
+          </button>
+          <button id="downloadCaptions" class="btn btn-secondary">
+            <span class="icon icon-pencil"></span>
+            Download as Text
+          </button>
+          <button id="copyCaptions" class="btn btn-secondary">
+            <span class="icon icon-pencil"></span>
+            Copy to Clipboard
+          </button>
+        </div>
+
+        <!-- Caption Results -->
+        <div id="captionResult" class="result-box" style="display: none;">
+          <div id="captionError" class="error-message" style="display: none;"></div>
+          <div id="captionContent" class="content-area"></div>
+        </div>
+      </div>
+
+      <!-- AI Question Assistant Section -->
+      <div class="section">
+        <div class="section-title">AI Question Assistant</div>
+        <div class="feature-info">
+          <strong>Auto-answer Edgenuity questions:</strong> Extract question info and get AI-powered answers using the same API key from Canvas settings.
+        </div>
+        
+        <div class="button-grid">
+          <button id="autoAnswerQuestion" class="btn btn-primary">
+            <span class="icon icon-robot"></span>
+            Auto-Answer Current Question
+          </button>
+        </div>
+
+        <!-- Question Results -->
+        <div id="questionResult" class="result-box" style="display: none;">
+          <div id="questionError" class="error-message" style="display: none;"></div>
+          <div id="questionContent" class="content-area"></div>
+        </div>
+      </div>
+
+      <!-- Status Section -->
+      <div class="section">
+        <div class="section-title">Status</div>
+        <div class="switch-container">
+          <span class="switch-label">Auto-enable on Edgenuity pages</span>
+          <input type="checkbox" id="autoEnableEdgenuity" checked>
+        </div>
+        <div id="edgenuityStatus" class="feature-info">
+          <strong>Status:</strong> Ready to enhance Edgenuity videos
+        </div>
+        <div id="currentSpeedStatus" class="feature-info" style="display: none;">
+          <strong>Current Speed:</strong> <span id="currentSpeedDisplay">2x</span> (Continuous application active)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="version">v2.2</span> • Enhanced Learning Assistant for Canvas & Edgenuity
+  </div>
+</div>
+<script src="popup.js"></script>
+</body>
+</html> 
